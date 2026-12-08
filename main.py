@@ -35,7 +35,7 @@ def main():
                     if k <= 0:
                         raise ValueError
                 except ValueError:
-                    print(f"Số phiên phải là số nguyên dương")
+                    print("Lỗi: Số phiên phải là số nguyên dương")
                     continue
                 ds_gan_nhat, gia_tb = recent_average(prices, k)
                 chuoi_gia = ", ".join(money(gia) for gia in ds_gan_nhat)
@@ -47,7 +47,7 @@ def main():
                     print("Không có cách mua bán nào có lãi.")
                 else:
                     phien_mua, phien_ban, lai = ket_qua
-                    print(f"Mua phiên {phien_mua}, bán phiên {phien_ban}: lãi {money(lai)}đ mỗi cổ phiếu.")
+                    print(f"Mua phiên {phien_mua}, bán phiên {phien_ban}: lãi {money(lai)} mỗi cổ phiếu.")
             case "4":
                 ket_qua = benchmark(SIZES)
                 print("n | best_trade (ms) | getsizeof list giá (byte)")
@@ -66,7 +66,7 @@ def main():
                 print("Lưu ý: số liệu chỉ để học, không phải khuyến nghị đầu tư. Tạm biệt!")
                 break
             case _:
-                print("Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 5")
+                print("Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 5.")
 
 if __name__ == "__main__":
     main()
